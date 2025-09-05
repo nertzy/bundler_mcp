@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "fast_mcp"
+require "json"
 
 module BundlerMCP
   module Tools

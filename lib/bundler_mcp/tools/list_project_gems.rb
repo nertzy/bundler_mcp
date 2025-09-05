@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "mcp/tool"
+require "json"
 
 module BundlerMCP
   module Tools
@@ -31,7 +32,7 @@ module BundlerMCP
       # Invoke the tool to list all installed gems
       # @return [Array<Hash>] An array of hashes containing gem details
       def call
-        data = resource_collection.map(&:to_h)
+        data = resource_collection.to_a.map(&:to_h)
         JSON.generate(data)
       end
 

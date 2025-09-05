@@ -16,8 +16,13 @@ module BundlerMCP
       Gem.loaded_specs.each_value do |spec|
         # Returns most gems as Bundler::StubSpecification, which does not expose
         # many gem details, so we convert to Gem::Specification
-        spec = Gem::Specification.find_by_name(spec.name)
-        resources << GemResource.new(spec)
+
+        full_spec = Gem::Specification.find_by_name(spec.name)
+        resources << GemResource.new(full_spec) if full_spec
+      rescue Gem::LoadError => e
+        # Skip gems that can't be found - this can happen in some contexts
+        warn "Warning: Could not load gem '#{spec.name}': #{e.message}"
+        next
       end
     end
 
